@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>DFC - تسوق من الصين إلى العراق | حمل التطبيق الآن</title>
+    <meta name="description" content="تطبيق DFC: تسوق البضائع الجديدة والمستعملة من الصين وشحنها مباشرة إلى العراق. أفضل الأسعار، شحن موثوق، تجربة تسوق سهلة.">
+    <meta name="keywords" content="DFC, تسوق من الصين, شحن إلى العراق, بضائع صينية, ملابس, إلكترونيات, أثاث, استيراد">
+    <meta name="author" content="DFC">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="DFC - تسوق من الصين إلى العراق">
+    <meta property="og:description" content="تطبيق DFC: تسوق البضائع الجديدة والمستعملة من الصين وشحنها مباشرة إلى العراق.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://via.placeholder.com/512?text=DFC">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+            background: linear-gradient(145deg, #f5f7fc 0%, #e8edf5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .landing-card {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.25), 0 2px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        /* Hero section - colors inspired by China/Iraq trade (red/gold/dark blue) */
+        .hero {
+            background: linear-gradient(135deg, #8B1E1E 0%, #C0392B 50%, #1A3A4A 100%);
+            padding: 2.2rem 2rem 2rem 2rem;
+            text-align: center;
+            color: white;
+            border-bottom-left-radius: 1.8rem;
+            border-bottom-right-radius: 1.8rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "🇨🇳 ➜ 🇮🇶";
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            right: 0;
+            font-size: 0.7rem;
+            opacity: 0.2;
+            letter-spacing: 6px;
+        }
+
+        .app-icon {
+            width: 90px;
+            height: 90px;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .app-icon i {
+            font-size: 3.4rem;
+            color: #FFD966;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.92;
+            max-width: 450px;
+            margin: 0.5rem auto 0;
+            line-height: 1.5;
+        }
+
+        .features-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .feature-chip {
+            background: rgba(255,255,255,0.15);
+            border-radius: 60px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+        .feature-chip i {
+            font-size: 0.7rem;
+        }
+
+        .badge-qr {
+            margin-top: 1rem;
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Download section */
+        .download-section {
+            padding: 2.2rem 2rem 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .info-trade {
+            background: #FEF3E2;
+            border-radius: 60px;
+            padding: 0.6rem 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #B85C1A;
+            border: 1px solid #FFD58C;
+        }
+        .info-trade i {
+            font-size: 1rem;
+            color: #E67E22;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.3rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .store-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #1a2a3a;
+            padding: 0.85rem 1.8rem;
+            border-radius: 60px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+            border: 1px solid rgba(255,255,255,0.15);
+            min-width: 230px;
+            justify-content: center;
+        }
+
+        .store-btn i {
+            font-size: 1.9rem;
+        }
+
+        .btn-text {
+            text-align: right;
+            line-height: 1.2;
+        }
+
+        .btn-text small {
+            font-size: 0.7rem;
+            font-weight: 500;
+            opacity: 0.85;
+            display: block;
+        }
+
+        .btn-text span {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .google-play {
+            background: #0F2A35;
+        }
+        .google-play:hover {
+            background: #1C4E6F;
+            transform: scale(1.02);
+            box-shadow: 0 12px 22px rgba(0,0,0,0.18);
+        }
+
+        .app-store {
+            background: #000000;
+        }
+        .app-store:hover {
+            background: #2C2C3A;
+            transform: scale(1.02);
+        }
+
+        .shipping-note {
+            margin-top: 2rem;
+            background: #EFF3F8;
+            border-radius: 50px;
+            padding: 0.7rem 1.2rem;
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.75rem;
+            color: #2C3E50;
+        }
+        .shipping-note i {
+            color: #C0392B;
+        }
+
+        hr {
+            margin: 1.5rem auto 0.5rem;
+            width: 70px;
+            border: 0;
+            height: 2px;
+            background: #D5DCE6;
+            border-radius: 2px;
+        }
+
+        .footer-note {
+            font-size: 0.7rem;
+            color: #6C7A8E;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 550px) {
+            .hero {
+                padding: 1.5rem 1rem;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+            .store-btn {
+                width: 100%;
+                max-width: 270px;
+                padding: 0.75rem 1rem;
+            }
+            .btn-container {
+                gap: 1rem;
+            }
+            .download-section {
+                padding: 1.6rem 1.2rem;
+            }
+            .features-row {
+                gap: 0.6rem;
+            }
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .landing-card {
+            animation: fadeSlideUp 0.55s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<div class="landing-card">
+    <div class="hero">
+        <div class="app-icon">
+            <!-- أيقونة تعبر عن التجارة والشحن -->
+            <i class="fas fa-box-open"></i>
+        </div>
+        <h1>DFC</h1>
+        <div class="tagline">
+            تسوق من الصين • جديد ومستعمل • شحن سريع إلى العراق
+        </div>
+        <div class="features-row">
+            <span class="feature-chip"><i class="fas fa-shipping-fast"></i> شحن مباشر</span>
+            <span class="feature-chip"><i class="fas fa-tags"></i> جديد & مستعمل</span>
+            <span class="feature-chip"><i class="fas fa-currency-dollar"></i> أسعار تنافسية</span>
+            <span class="feature-chip"><i class="fas fa-headset"></i> دعم بالعربية</span>
+        </div>
+        <div class="badge-qr">
+            <i class="fas fa-qrcode"></i> حمّل التطبيق الآن
+        </div>
+    </div>
+
+    <div class="download-section">
+        <div class="info-trade">
+            <i class="fas fa-globe-asia"></i>
+            <span>🇨🇳 الصين → 🇮🇶 العراق | بضائع أصلية، ملابس، إلكترونيات، أثاث، سيارات، و更多</span>
+            <i class="fas fa-truck"></i>
+        </div>
+
+        <!-- روابط حقيقية وفق ما قدمته -->
+        <div class="btn-container">
+            <!-- Google Play: الرابط المباشر -->
+            <a href="https://play.google.com/store/apps/details?id=com.chinak.app" class="store-btn google-play" target="_blank" rel="noopener noreferrer" id="googlePlayBtn">
+                <i class="fab fa-google-play"></i>
+                <div class="btn-text">
+                    <small>احصل عليه من</small>
+                    <span>Google Play</span>
+                </div>
+            </a>
+            
+            <!-- App Store: الرابط المباشر -->
+            <a href="https://apps.apple.com/cn/app/dfc-%D8%AF%D9%8A-%D8%A7%D9%81-%D8%B3%D9%8A/id6760597610?l=en-GB" class="store-btn app-store" target="_blank" rel="noopener noreferrer" id="appStoreBtn">
+                <i class="fab fa-apple"></i>
+                <div class="btn-text">
+                    <small>تحميل على</small>
+                    <span>App Store</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="shipping-note">
+            <i class="fas fa-check-circle"></i>
+            <span>بضائع جديدة ومستعملة بجودة مضمونة</span>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>شحن لجميع محافظات العراق</span>
+        </div>
+
+        <hr />
+        <div class="footer-note">
+            <i class="fas fa-mobile-alt"></i> امسح رمز QR لتحميل التطبيق | DFC - وجهتك الأولى للتجارة من الصين إلى العراق
+        </div>
+    </div>
+</div>
+
+<script>
+    // الروابط الفعلية للتطبيق كما قدمتها
+    // تأكيد إضافي: عند النقر على الأزرار تفتح المتاجر مباشرة
+    console.log("✅ DFC Landing Page | Google Play & App Store links are ready (e-commerce China to Iraq)");
+    
+    // optional: أي تحليلات أو تأكيد للمستخدم
+    const googleBtn = document.getElementById('googlePlayBtn');
+    const appleBtn = document.getElementById('appStoreBtn');
+    
+    // للتأكد من أن الروابط صحيحة (يمكنك تعديلها مستقبلا بسهولة من هنا)
+    // لكنها بالفعل مضمنة في href.
+    if(googleBtn) {
+        googleBtn.addEventListener('click', function(e) {
+            console.log("توجيه إلى Google Play لتطبيق DFC (التجارة من الصين)");
+        });
+    }
+    if(appleBtn) {
+        appleBtn.addEventListener('click', function(e) {
+            console.log("توجيه إلى App Store لتطبيق DFC - DFC Iraq China");
+        });
+    }
+</script>
+</body>
+</html>
